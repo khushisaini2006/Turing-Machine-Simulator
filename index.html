@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Turing Machine Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Turing Machine Simulator</h1>
+
+<!-- Input -->
+<div class="controls">
+  <input type="text" id="inputString" placeholder="Enter input (e.g. 101)">
+  <button onclick="initialize()">Load</button>
+</div>
+
+<!-- Add Transition -->
+<h3>Add Transition</h3>
+<div class="controls">
+  <input id="cs" placeholder="Current State (q0)">
+  <input id="rs" placeholder="Read Symbol (0)">
+  <input id="ns" placeholder="Next State (q1)">
+  <input id="ws" placeholder="Write Symbol (1)">
+  <select id="mv">
+    <option value="R">R</option>
+    <option value="L">L</option>
+    <option value="S">S</option>
+  </select>
+  <button onclick="addRule()">Add Rule</button>
+</div>
+
+<!-- Transition Table -->
+<table id="rulesTable">
+  <tr>
+    <th>Current</th>
+    <th>Read</th>
+    <th>Next</th>
+    <th>Write</th>
+    <th>Move</th>
+    <th>Delete</th>
+  </tr>
+</table>
+
+<!-- Controls -->
+<div class="controls">
+  <button onclick="step()">Step</button>
+  <button onclick="run()">Run</button>
+  <button onclick="pause()">Pause</button>
+  <button onclick="reset()">Reset</button>
+</div>
+
+<h3>Current State: <span id="state">q0</span></h3>
+<h3>Current Rule: <span id="currentRule">-</span></h3>
+
+<!-- Tape -->
+<div id="tape"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
